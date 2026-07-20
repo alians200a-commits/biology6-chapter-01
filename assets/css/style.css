@@ -33,3 +33,122 @@ button,input,textarea,select{font:inherit}
 .drawing-answer-note{font-weight:800;color:#244f88;background:#eef4ff;border:1px solid #cbdcf8;border-radius:12px;padding:14px 16px}
 .fill-text{display:inline;white-space:pre-wrap;overflow-wrap:anywhere}
 .inline-blank{font-family:"Cairo",Tahoma,"Segoe UI",Arial,sans-serif}
+
+/* MOBILE WIDTH FIX — 2026-07-20 */
+@media (max-width:760px){
+  html,body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+
+  #app,.topbar,.topbar-inner,.page,.filters,.question-nav,
+  .question-card,.single-card,.chapter-overview,.lessons-section,
+  .lessons-grid,.lesson-card,.status-pills,.number-pager,
+  .meta-row,.prev-next{
+    min-width:0;
+    max-width:100%;
+  }
+
+  .topbar-inner{
+    width:100%;
+    padding:10px 12px;
+    gap:8px;
+  }
+
+  .brand{
+    flex:0 0 auto;
+    min-width:0;
+  }
+
+  .brand>span:last-child{
+    display:none;
+  }
+
+  .nav{
+    flex:1 1 auto;
+    min-width:0;
+    justify-content:flex-start;
+  }
+
+  .nav button{
+    flex:1 1 0;
+    min-width:0;
+    padding:8px 5px;
+    font-size:12px;
+    white-space:normal;
+  }
+
+  .filters,.question-card,.single-card,.lesson-card,
+  .search,.search input,.filters select{
+    width:100%;
+    min-width:0;
+  }
+
+  .status-pills{
+    width:100%;
+  }
+
+  .status-pills button{
+    flex:1 1 calc(50% - 8px);
+    min-width:0;
+    white-space:normal;
+  }
+
+  .meta-row>*,
+  .exam-session,.source-chip,.ref-chip,.page-chip,
+  .lesson-chip,.note-chip{
+    min-width:0;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+
+  .number-pager{
+    width:100%;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:4px;
+  }
+
+  .number-pager button{
+    flex:0 0 37px;
+  }
+
+  .question-card{
+    overflow:hidden;
+  }
+
+  .question-card h2,.answer-text,.fill-sentence{
+    overflow-wrap:anywhere;
+  }
+}
+
+/* FINAL MOBILE STABILITY FIX — 2026-07-20 */
+@media (max-width:760px){
+  html,body,#app{
+    width:100%;
+    max-width:100vw;
+    overflow-x:clip !important;
+    overscroll-behavior-x:none;
+  }
+
+  .page,.topbar-inner,.question-nav,.number-pager{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+
+  .number-pager{
+    overflow-x:hidden !important;
+    flex-wrap:wrap !important;
+    overscroll-behavior-x:none;
+  }
+
+  .question-card,.filters,.status-pills{
+    max-width:100%;
+    overflow-x:hidden;
+  }
+}

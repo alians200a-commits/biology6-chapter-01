@@ -405,6 +405,22 @@ function reportView() {
   `);
 }
 
+function scrollToQuestion() {
+  requestAnimationFrame(() => {
+    const card = document.querySelector('.question-card');
+    if (!card) return;
+
+    const header = document.querySelector('.topbar');
+    const offset = (header?.offsetHeight || 0) + 14;
+    const top = card.getBoundingClientRect().top + window.scrollY - offset;
+
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: 'smooth'
+    });
+  });
+}
+
 function render() {
   if (state.screen === 'questions') app.innerHTML = questionsView();
   else if (state.screen === 'report') app.innerHTML = reportView();
@@ -436,11 +452,11 @@ app.addEventListener('click', async event => {
     return;
   }
   if (el.dataset.status) { state.status=el.dataset.status; state.currentId=null; saveState(); render(); return; }
-  if (el.dataset.jump) { state.currentId=el.dataset.jump; saveState(); render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if (el.dataset.jump) { state.currentId=el.dataset.jump; saveState(); render(); scrollToQuestion(); return; }
   if (el.dataset.move) {
     const list=filteredQuestions(); const i=list.findIndex(q=>q.id===state.currentId);
     const next=list[i+Number(el.dataset.move)];
-    if (next) { state.currentId=next.id; saveState(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+    if (next) { state.currentId=next.id; saveState(); render(); scrollToQuestion(); }
     return;
   }
   if (el.dataset.reveal) { state.shownAnswers[el.dataset.reveal]=true; saveState(); render(); return; }
